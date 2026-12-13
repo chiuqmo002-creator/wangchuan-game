@@ -158,6 +158,23 @@ body.intro-playing #game{display:none!important}
 #introVideo{display:block;width:min(100%,900px);height:auto;max-height:calc(100dvh - 100px);object-fit:contain;background:#000}
 #introVideoHint{margin:0;color:#d7e0e8;font-size:12px}
 
+
+/* 永續九號航行累計時間：置於甲板畫面中央白框位置 */
+#voyageCounter{
+ position:absolute; z-index:20; top:41%; left:50%;
+ transform:translate(-50%,-50%); width:min(88vw,220px);
+ padding:5px 4px; color:#ffe6a8; text-align:center;
+ font-weight:900; text-shadow:0 2px 5px #000,0 0 9px #000;
+ pointer-events:none; white-space:normal; line-height:1.25;
+}
+#voyageCounter .voyage-title{
+ display:block; font-size:clamp(14px,4vw,18px);
+ letter-spacing:1px; margin-bottom:5px;
+}
+#voyageCounter strong{
+ display:block; font-size:clamp(25px,7.2vw,34px);
+ line-height:1.2; letter-spacing:.5px; color:#fff0bd;
+}
 </style>
 </head>
 <body class="intro-playing">
@@ -183,10 +200,11 @@ body.intro-playing #game{display:none!important}
    <a class="line" href="https://line.me/ti/g/4mKocnaIcW" target="_blank" rel="noopener noreferrer">加入 LINE 群</a>
    <a href="https://new.express.adobe.com/webpage/a6RDiqZtUjG1k" target="_blank" rel="noopener noreferrer">帝君宮宣傳頁面（一）</a>
    <a href="https://new.express.adobe.com/webpage/wYWGsdV3QKBL1" target="_blank" rel="noopener noreferrer">帝君宮宣傳頁面（二）</a>
+   <a href="https://dijungong.netlify.app" target="_blank" rel="noopener noreferrer">關老爺賜籤</a>
   </section>
  </div>
 
- <div id="scene"></div><div id="shade"></div>
+ <div id="scene"></div><div id="shade"></div><div id="voyageCounter"><span class="voyage-title">永續九號航行了</span><strong id="voyageElapsed">0 天 0 小時</strong></div>
  <div id="skyColorLayer"></div><div id="cloudDriftLayer"></div><div id="oceanMotionLayer"></div><div id="wakeLayer"><i></i><i></i><i></i><i></i><i></i></div>
  <div id="hud"><div class="pill"><span id="twClock">台灣時間</span>・觸控移動</div></div>
  <button id="reset">回到甲板中央</button>
@@ -209,6 +227,21 @@ body.intro-playing #game{display:none!important}
 </div>
 <script>
 (()=>{
+
+ // 永續九號航行累計：以台灣時間 2026/12/06 20:00 為起點
+ const voyageCounter=document.getElementById('voyageCounter');
+ const voyageStart=Date.parse('2026-12-06T20:00:00+08:00');
+ function updateVoyageCounter(){
+   if(!voyageCounter) return;
+   const elapsed=Math.max(0,Date.now()-voyageStart);
+   const totalHours=Math.floor(elapsed/3600000);
+   const days=Math.floor(totalHours/24);
+   const hours=totalHours%24;
+   document.getElementById('voyageElapsed').textContent=`${days} 天 ${hours} 小時`;
+ }
+ updateVoyageCounter();
+ setInterval(updateVoyageCounter,60000);
+
  const game=document.getElementById('game'), player=document.getElementById('player');
  const clock=document.getElementById('twClock');
  function updateTaiwanSky(){
