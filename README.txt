@@ -1,7 +1,5 @@
-王船遊戲
+王船遊戲 GitHub 部署優化版
 
-此為獨立部署版本。
-入口檔案：index.html
-部署平台：Render Static Site
-建議設定：Build Command 留空；Publish Directory 設為 .
-請勿覆蓋或連接女神守護戰原專案。
+部署方式：將本資料夾內的 index.html 與 assets 資料夾一併上傳至 GitHub repository 根目錄。
+GitHub Pages：Repository → Settings → Pages → Deploy from a branch → 選擇 main / root。
+請勿只上傳 index.html；assets 資料夾內含遊戲圖片資源。
